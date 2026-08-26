@@ -1,0 +1,302 @@
+/* Import Google Font for modern typography */
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Enables native vertical scrolling */
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #e2e8f0;
+  /* Fixed Gemini background gradient so it stays in place as you scroll */
+  background: radial-gradient(circle at 50% 30%, #1e2640 0%, #0d111d 70%, #080b12 100%) no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+/* Outer Container */
+.mock-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Custom Scrollbar Styling (Webkit) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d111d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.4);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.7);
+}
+
+/* Loading State */
+.loading {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0d111d;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Shared Container Max-Width & Card Sizing */
+.header-card,
+.section-title,
+.questions-container,
+.overall-card {
+  width: 100%;
+  max-width: 1050px; /* Comfortable layout width */
+}
+
+/* Base Card Style */
+.header-card,
+.question-card,
+.overall-card {
+  background: rgba(22, 30, 49, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Header Section */
+.header-card {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.header-card h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.info-box {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.info-item {
+  background: rgba(30, 41, 69, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  min-width: 140px;
+}
+
+.info-item span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 0.25rem;
+}
+
+.info-item h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #60a5fa;
+  text-transform: capitalize;
+}
+
+/* Section Header */
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin: 1.5rem 0 1rem 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Question Cards */
+.questions-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.question-card:hover {
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.question-card h3 {
+  font-size: 1.1rem;
+  color: #60a5fa;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.field p {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Score and Feedback Split Box */
+.score-feedback {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.score {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.score label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.2rem;
+}
+
+.score h2 {
+  font-size: 1.4rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.feedback {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+}
+
+.feedback label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.feedback p {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+/* Overall Performance Card */
+.overall-card {
+  border-top: 2px solid #3b82f6;
+  margin-top: 1rem;
+}
+
+.overall-card > h2 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.overall-score {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(29, 78, 216, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 1.25rem;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.overall-score span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.overall-score h1 {
+  font-size: 2.2rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.overall-feedback h3 {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.overall-feedback p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  .score-feedback {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-box {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

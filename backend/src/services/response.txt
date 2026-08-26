@@ -1,0 +1,228 @@
+{
+  "matchScore": 92,
+  "technicalQuestions": [
+    {
+      "question": "In your Restaurant Management System, how did you handle user authentication and authorization using JWT? Explain how tokens are generated, stored, and verified on subsequent requests.",
+      "intention": "Test understanding of backend security, JWT architecture, and hands-on application of authentication concepts in Node/Express.",
+      "answer": "Explain that when a user logs in, the server validates credentials and uses `jsonwebtoken` to sign a token containing a payload (like userId and role) and a secret key. Mention storing this token securely (preferably in an HTTP-only cookie to prevent XSS) and sending it with requests. On the server side, detail how you built a custom Express middleware that extracts the token, verifies it using the secret key, and attaches the payload to the request object (`req.user`) before passing control to the next handler."
+    },
+    {
+      "question": "In your AI Resume Analyzer project, how did you manage state between uploading files and rendering results? What React hooks did you use and why?",
+      "intention": "Evaluate practical React knowledge, state management, asynchronous API handling, and application flow design.",
+      "answer": "Describe using the `useState` hook to manage the state of the uploaded PDF file, the API loading state, and the analyzed JSON response. Explain how you handled the asynchronous file upload using an library like Axios, updating a `isLoading` state to true, and then utilizing the response to update the `analysisData` state, which automatically triggers a re-render of components showing the ATS score and skill gaps."
+    },
+    {
+      "question": "You have used both MongoDB and SQL. When designing the database for your projects, how did you decide between a SQL database and MongoDB, and what strategies would you use to optimize query performance in MongoDB?",
+      "intention": "Assess database design principles, understanding of relational vs. non-relational paradigms, and database performance tuning capabilities.",
+      "answer": "Compare schemas: MongoDB is schema-less and document-based, which was ideal for the Blogging Platform or Restaurant menu where data structures can evolve and speed of writes is crucial. SQL is preferred when relationships and ACID transactions are critical. For optimization in MongoDB, discuss using indexes on frequently queried fields (e.g., indexing `userId` or `createdAt` for pagination), using projection to return only necessary fields, and leveraging aggregate pipelines instead of executing multiple application-level queries."
+    }
+  ],
+  "behavioralQuestion": [
+    {
+      "question": "Describe a challenging bug you encountered while building the AI Resume Analyzer or another project, and walk me through how you systematically went about debugging it.",
+      "intention": "Evaluate problem-solving persistence, analytical thinking, and debugging workflow under pressure.",
+      "answer": "Use the STAR method. Describe the Situation (e.g., getting a CORS block or a file upload crash with Multer). Explain the Task (finding why files above a certain size failed). Outline your Action: analyzing stack traces, reading console logs, inspecting network tabs, studying Multer's documentation, and isolating code in a test environment. Finally, explain the Resolution (configuring correct limits in Express and error-handling middleware) and the lesson learned about input validation."
+    },
+    {
+      "question": "You mentioned participating in multiple hackathons. Can you describe a situation where you had a disagreement with a teammate regarding a technical decision and how you reached a resolution?",
+      "intention": "Check communication skills, teamwork capability, maturity, and collaborative problem-solving.",
+      "answer": "Use the STAR method. Detail a hackathon project where you disagreed on something like state management or API structure. Emphasize that you active-listened to understand their perspective. Explain how you objectively weighed the pros and cons of each approach against constraints like time limits and complexity. Describe how you compromised or collectively ran a quick proof-of-concept, resolving the conflict respectfully to deliver the project on time."
+    }
+  ],
+  "skillGap": [
+    {
+      "skill": "TypeScript",
+      "severity": "medium"
+    },
+    {
+      "skill": "Docker & Containerization",
+      "severity": "medium"
+    },
+    {
+      "skill": "System Design Fundamentals",
+      "severity": "medium"
+    },
+    {
+      "skill": "Cloud Platform Deployment",
+      "severity": "low"
+    }
+  ],
+  "preparationPlan": [
+    {
+      "day": 1,
+      "focus": "JavaScript Concepts & ES6+",
+      "tasks": [
+        "Review key JS concepts: closures, event loop, promises, async/await, and scope.",
+        "Practice coding common utility functions (debounce, throttle, deep clone) in JS.",
+        "Go through typical interview questions on JS prototypes and hoisting."
+      ]
+    },
+    {
+      "day": 2,
+      "focus": "React.js Deep Dive",
+      "tasks": [
+        "Study the React component lifecycle and custom React hooks.",
+        "Review performance optimization techniques in React: useMemo, useCallback, and code splitting.",
+        "Build a small, interactive React component featuring state sharing and effect cleanup."
+      ]
+    },
+    {
+      "day": 3,
+      "focus": "Backend (Node.js, Express, & REST APIs)",
+      "tasks": [
+        "Revise Express middleware concepts, error handling patterns, and JWT implementation security.",
+        "Implement proper HTTP status codes (200, 201, 400, 401, 403, 500) and design restful standards on an API mockup.",
+        "Read about secure coding practices: preventing SQL injection, XSS, and CORS issues."
+      ]
+    },
+    {
+      "day": 4,
+      "focus": "Database Systems & MongoDB / SQL",
+      "tasks": [
+        "Review relational vs non-relational database trade-offs.",
+        "Practice database indexing concepts and schema modeling for 1-to-many and many-to-many relationships.",
+        "Write complex aggregation pipelines in MongoDB and join queries in SQL."
+      ]
+    },
+    {
+      "day": 5,
+      "focus": "TypeScript & Docker Basics (Addressing Skill Gaps)",
+      "tasks": [
+        "Learn core TypeScript syntax, including Interfaces, Types, Generics, and Union types.",
+        "Refactor an existing Express JS controller or React component into TypeScript.",
+        "Read basic Docker concepts: writing a basic Dockerfile to containerize a Node.js API application."
+      ]
+    },
+    {
+      "day": 6,
+      "focus": "System Design & Cloud Deployment Foundations",
+      "tasks": [
+        "Study basic system design patterns: horizontal vs vertical scaling, load balancers, caching (Redis), and CDN.",
+        "Learn the architecture flow of a modern web application from domain DNS lookup to DB transaction.",
+        "Explore basic concepts of AWS or Render for deploying full-stack MERN projects."
+      ]
+    },
+    {
+      "day": 7,
+      "focus": "Data Structures & Mock Interviews",
+      "tasks": [
+        "Practice top-rated LeetCode array, string, and hash table problems (sliding window, two pointers).",
+        "Record yourself answering the behavioral STAR questions prepared.",
+        "Go through the technical questions list, explaining solutions out loud using architectural flow terms."
+      ]
+    }
+  ]
+                                                                                             }
+[nodemon] starting `node server.js`
+◇ injected env (3) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+server started on port 8000
+mongodb connected
+{
+  "matchScore": 88,
+  "technicalQuestions": [
+    {
+      "question": "Can you explain the difference between SQL and NoSQL databases, and why you chose MongoDB for your AI Resume Analyzer project?",
+      "intention": "To evaluate the candidate's understanding of database paradigms, schema design, and their ability to make informed architectural decisions based on project requirements.",
+      "answer": "Start by contrasting SQL (relational, structured schema, ACID compliance, good for complex queries) with NoSQL/MongoDB (document-based, flexible schema, horizontal scaling). Explain that for the AI Resume Analyzer, the data structure of resumes and job descriptions can be highly dynamic and unstructured. MongoDB's JSON-like document store allows for easy storage of nested objects (like parsed skills, experience sections, and analysis results) without needing complex table joins, making development faster and more adaptable to API payload changes from the Gemini API."
+    },
+    {
+      "question": "How does Node.js handle asynchronous operations despite being single-threaded, and how did you leverage this in your projects?",
+      "intention": "To test deep understanding of the Node.js runtime environment, particularly the Event Loop, and asynchronous programming in JavaScript.",
+      "answer": "Explain that Node.js uses an Event Loop and a Thread Pool (via libuv) to offload non-blocking I/O operations (like database queries in MongoDB or external API calls to Gemini API). While the main thread executes JavaScript code, asynchronous APIs are handled by the system kernel or background threads. Once completed, callbacks are pushed to the event queue and executed by the main thread. In your projects, you used promises and async/await syntax to handle database operations and API calls cleanly without blocking the main execution thread, ensuring high performance."
+    },
+    {
+      "question": "What are React Hooks, and can you explain how you managed state and side effects in your Restaurant Management System?",
+      "intention": "To assess the candidate's core proficiency in React.js, state management, and component lifecycle control.",
+      "answer": "Explain that React Hooks allow functional components to use state and other React features. Mention 'useState' for local component state (like cart items or active menus) and 'useEffect' for handling side effects (such as fetching menu data from the Express backend when the component mounts). Discuss how you managed authentication state using Context API (or a similar global state mechanism) so that user login status and JWT tokens could be accessed across the entire application without prop-drilling."
+    }
+  ],
+  "behavioralQuestion": [
+    {
+      "question": "Describe a technical challenge or difficult bug you encountered while building the Restaurant Management System or AI Resume Analyzer, and how you systematically debugged it.",
+      "intention": "To evaluate the candidate's problem-solving methodology, patience, debugging skills, and persistence under technical pressure.",
+      "answer": "Use the STAR method (Situation, Task, Action, Result). Describe a specific bug (e.g., token expiration/JWT validation errors or issues parsing multi-page resumes with the Gemini API). Detail your structured debugging process: checking console and server logs, isolating the failing code block, reading official documentation, using postman to test APIs independently, and experimenting with small code changes. Conclude with the successful outcome and what you learned to prevent similar issues in the future."
+    },
+    {
+      "question": "You mentioned participating in multiple hackathons. Can you share an experience where you had to collaborate under tight deadlines, and how you resolved a team disagreement?",
+      "intention": "To assess teamwork, conflict resolution, communication skills, and adaptability in fast-paced environments.",
+      "answer": "Describe a specific hackathon scenario. Focus on how you divided responsibilities based on individual strengths (e.g., frontend vs. backend). Explain a scenario where a disagreement arose (e.g., choice of library or database schema design). Highlight how you listened actively, compared the pros and cons of both approaches objectively, prioritized the project's MVP requirements to fit the timeline, and collaboratively agreed on a compromise that successfully delivered the project on time."
+    }
+  ],
+  "skillGap": [
+    {
+      "skill": "TypeScript",
+      "severity": "medium"
+    },
+    {
+      "skill": "Docker",
+      "severity": "low"
+    },
+    {
+      "skill": "System Design & Scalable Architecture",
+      "severity": "medium"
+    },
+    {
+      "skill": "Cloud Deployment",
+      "severity": "low"
+    }
+  ],
+  "preparationPlan": [
+    {
+      "day": 1,
+      "focus": "Core JavaScript (ES6+) and React Deep Dive",
+      "tasks": [
+        "Revise asynchronous JavaScript: Promises, Async/Await, and Event Loop mechanics.",
+        "Deep dive into advanced React concepts: Custom hooks, Context API, performance optimization, and Reconciliation (Virtual DOM)."
+      ]
+    },
+    {
+      "day": 2,
+      "focus": "Node.js, Express, and Backend Security",
+      "tasks": [
+        "Review Express.js middleware pattern and error-handling strategies.",
+        "Secure APIs: Revise JWT implementation, CORS configuration, rate limiting, and password hashing with bcrypt."
+      ]
+    },
+    {
+      "day": 3,
+      "focus": "Database Design & Optimization",
+      "tasks": [
+        "Compare SQL vs. NoSQL indexing strategies and query optimizations.",
+        "Practice database schema normalization and designing relationships in MongoDB using Mongoose."
+      ]
+    },
+    {
+      "day": 4,
+      "focus": "TypeScript Basics",
+      "tasks": [
+        "Learn core TypeScript concepts: Interfaces, Types, Generics, and Union types.",
+        "Refactor a small portion of a React or Node.js project to TypeScript to gain hands-on experience."
+      ]
+    },
+    {
+      "day": 5,
+      "focus": "System Design Foundations & Docker",
+      "tasks": [
+        "Study horizontal vs. vertical scaling, load balancers, caching (Redis), and CDN basics.",
+        "Learn basic Docker concepts: Writing a Dockerfile, building images, and running containers for a Node.js app."
+      ]
+    },
+    {
+      "day": 6,
+      "focus": "Data Structures & Algorithms Mock Prep",
+      "tasks": [
+        "Practice highly-asked LeetCode medium questions on Arrays, Strings, and Two Pointers.",
+        "Revise fundamental concepts of Graphs, Trees, and Dynamic Programming."
+      ]
+    },
+    {
+      "day": 7,
+      "focus": "Project Walkthroughs & Behavioral Preparation",
+      "tasks": [
+        "Prepare detailed architectural and design justifications for the AI Resume Analyzer and Restaurant Management System.",
+        "Practice STAR-method answers for teamwork, debugging, conflict, and hackathon experiences."
+      ]
+    }
+  ]
+}

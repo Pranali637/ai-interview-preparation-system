@@ -1,0 +1,459 @@
+.voice-interview-container {
+
+    min-height: 100vh;
+
+    padding: 40px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a,
+        #172554
+    );
+
+    color:white;
+
+}
+
+
+/* AI QUESTION SECTION */
+
+.ai-question-card {
+
+    width:700px;
+
+    margin:20px auto;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.35);
+
+    text-align:center;
+
+}
+
+
+
+.ai-question-card h2 {
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.status {
+
+    color:#93c5fd;
+
+    font-size:16px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.ai-question-card h3 {
+
+    background:
+    rgba(255,255,255,0.12);
+
+    padding:25px;
+
+    border-radius:18px;
+
+    line-height:1.6;
+
+    font-size:21px;
+
+    font-weight:500;
+
+}
+
+
+
+/* AUDIO BUTTONS */
+
+
+.ai-question-card button {
+
+    margin:15px 8px;
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:30px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+
+
+.ai-question-card button:first-child {
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+.ai-question-card button:first-child:hover {
+
+    background:#1d4ed8;
+
+}
+
+
+
+.ai-question-card button:last-child {
+
+    background:#dc2626;
+
+    color:white;
+
+}
+
+
+
+.ai-question-card button:last-child:hover {
+
+    background:#b91c1c;
+
+}
+
+
+
+
+
+/* ANSWER SECTION */
+
+
+.answer-card {
+
+    width:700px;
+
+    margin:35px auto;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:#111827;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.4);
+
+}
+
+
+
+.answer-card h2 {
+
+    margin-bottom:20px;
+
+}
+
+
+
+.answer-card textarea {
+
+    width:100%;
+
+    height:180px;
+
+    padding:18px;
+
+    resize:none;
+
+    border-radius:15px;
+
+    border:none;
+
+    outline:none;
+
+    font-size:16px;
+
+    line-height:1.5;
+
+}
+
+
+
+.answer-card textarea:focus {
+
+    box-shadow:
+    0 0 0 3px rgba(59,130,246,0.4);
+
+}
+
+
+
+
+.answer-card button {
+
+    margin-top:20px;
+
+    margin-right:15px;
+
+    padding:13px 30px;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+
+
+.answer-card button:hover {
+
+    background:#1d4ed8;
+
+}
+
+
+
+.answer-card button:last-child {
+
+    background:#ef4444;
+
+}
+
+
+
+.answer-card button:last-child:hover {
+
+    background:#dc2626;
+
+}
+
+
+
+/* EVALUATION */
+
+
+.evaluation {
+
+    width:700px;
+
+    margin:30px auto;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:
+
+    rgba(255,255,255,0.1);
+
+    border-left:5px solid #60a5fa;
+
+}
+
+
+
+.evaluation h3 {
+
+    font-size:22px;
+
+}
+
+
+
+.evaluation p {
+
+    font-size:17px;
+
+    line-height:1.6;
+
+    color:#131921;
+    font-weight: 700;
+}
+
+
+.score-card,
+.feedback-card {
+  width: 90%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: #0796a0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  color:#111827
+}
+
+.score-card h3,
+.feedback-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #71023f;
+  font-size: 20px;
+}
+
+.score-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2563eb;
+  text-align: center;
+}
+
+.feedback-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* LOADING SCREEN */
+
+
+.loading-screen {
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#0f172a;
+
+    color:white;
+
+}
+
+
+
+.loader {
+
+    width:50px;
+
+    height:50px;
+
+    border:5px solid rgba(255,255,255,0.3);
+
+    border-top:5px solid white;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+
+
+@keyframes spin {
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+
+
+/* COMPLETION */
+
+
+.complete-container {
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a
+    );
+
+}
+
+
+
+.complete-card {
+
+    width:500px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:white;
+
+    color:#111827;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.3);
+
+}
+
+
+
+.complete-card button {
+
+    margin-top:20px;
+
+    padding:12px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+}

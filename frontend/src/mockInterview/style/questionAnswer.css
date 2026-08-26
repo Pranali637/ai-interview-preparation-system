@@ -1,0 +1,496 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+   background: linear-gradient(135deg, #1d2a4a, #111827, #1e293b);
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+
+}
+
+.question-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.interview-card{
+
+    width:100%;
+
+    max-width:1000px;
+
+    background:#172033;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.top-section{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.top-section h1{
+
+    font-size:34px;
+
+    margin-bottom:8px;
+
+}
+
+.top-section p{
+
+    color:#b8c4e0;
+
+}
+
+.question-number{
+
+    background:#6366f1;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    font-weight:bold;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:10px;
+
+    background:#283653;
+
+    border-radius:20px;
+
+    margin:25px 0;
+
+    overflow:hidden;
+
+}
+
+.progress{
+
+    width:20%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#6366f1,#8b5cf6);
+
+}
+
+.question-card{
+
+    background-color:#122a67;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    border:1px solid #34415d;
+
+    margin-bottom:30px;
+    color: white;
+}
+
+.question-card h2{
+
+    margin-bottom:20px;
+
+    color:#9fb8ff;
+
+}
+
+.question-card p{
+
+    line-height:1.7;
+
+    font-size:18px;
+
+}
+
+.answer-section h2{
+
+    margin-bottom:15px;
+
+}
+
+.answer-section textarea{
+
+    width:100%;
+
+    min-height:220px;
+
+    resize:none;
+
+    background:#202b43;
+
+    border:2px solid #34415d;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    color:white;
+
+    font-size:17px;
+
+    transition:.3s;
+
+}
+
+.answer-section textarea:focus{
+
+    outline:none;
+
+    border-color:#6366f1;
+
+    box-shadow:0 0 15px rgba(99,102,241,.4);
+
+}
+
+.submit-btn{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+
+    transition:.3s;
+
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(99,102,241,.4);
+
+}
+
+/* =========================
+   EVALUATION
+========================= */
+
+.evaluation {
+    margin-top: 35px;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 25px;
+}
+
+
+/* =========================
+   SCORE CARD
+========================= */
+
+.score-card {
+    flex: 0 0 220px;
+
+    min-height: 160px;
+
+    background: #202b43;
+
+    border-radius: 15px;
+
+    border: 1px solid #34415d;
+
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+.score-card h3 {
+    margin: 0 0 15px 0;
+
+    color: #facc15;
+
+    font-size: 18px;
+}
+
+.score-card h1 {
+    margin: 0;
+
+    color: white;
+
+    font-size: 45px;
+
+    line-height: 1;
+}
+
+
+/* =========================
+   FEEDBACK CARD
+========================= */
+
+.feedback-card {
+    flex: 1;
+
+    min-height: 160px;
+
+    background: #202b43;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    border-left: 5px solid #6366f1;
+     background-color: #122a67;
+    box-sizing: border-box;
+}
+
+.feedback-card h3 {
+    margin: 0 0 15px 0;
+
+    color: #9fb8ff;
+
+    font-size: 20px;
+}
+
+.feedback-card p {
+    margin: 0;
+     
+    color: #020713;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+.loading-screen{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    background:#0f172a;
+
+    color:white;
+
+}
+
+.loader{
+
+    width:70px;
+
+    height:70px;
+
+    border:7px solid #26324f;
+
+    border-top:7px solid #6366f1;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+    margin-bottom:30px;
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* ===========================
+   Interview Complete Page
+=========================== */
+
+.complete-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1d2a4a, #111827, #1e293b);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    font-family: "Poppins", sans-serif;
+}
+
+.complete-card {
+    width: 100%;
+    max-width: 800px;
+
+    background: linear-gradient(135deg, #1d2a4a, #243f84, #051e47);
+    backdrop-filter: blur(12px);
+
+    padding: 45px;
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Heading */
+
+.complete-card h1 {
+    font-size: 42px;
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+/* Paragraph */
+
+.complete-card p {
+    font-size: 20px;
+    font-weight: 800;
+    color: #d8e2f1;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* Highlight Text */
+
+.complete-card h3 {
+    margin-top: 35px;
+    margin-bottom: 25px;
+
+    color: #a1c61f;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* Button */
+
+.complete-card button {
+    width: 250px;
+
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #0b03a7
+    );
+
+    color: white;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+.complete-card button:hover {
+
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        135deg,
+        #3a2962,
+        #060865
+    );
+
+    box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4);
+}
+
+.complete-card button:active {
+    transform: scale(0.97);
+}
+
+/* Responsive */
+
+@media (max-width:768px) {
+
+    .complete-card {
+        padding: 30px 20px;
+    }
+
+    .complete-card h1 {
+        font-size: 30px;
+    }
+
+    .complete-card p {
+        font-size: 16px;
+    }
+
+    .complete-card h3 {
+        font-size: 18px;
+    }
+
+    .complete-card button {
+        width: 100%;
+    }
+
+}
