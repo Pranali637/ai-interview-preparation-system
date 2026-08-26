@@ -1,7 +1,7 @@
 import{createBrowserRouter} from "react-router"
 import Login from "./auth/pages/Login"
 import Register from "./auth/pages/register"
-import Protected from "./auth/components/protected"
+import Protected from "./auth/components/Protected"
 import Home from "./interview/pages/Home"
 import Interview from "./interview/pages/Interview"
 import MyActivity from "./interview/pages/MyActivity"
