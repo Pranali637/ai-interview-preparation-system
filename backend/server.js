@@ -509,10 +509,10 @@ const ai = new OpenAI({
     apiKey: process.env.GROQ_API_KEY,
     baseURL: "https://api.groq.com/openai/v1",
 });
-
+ let port=process.env.PORT || 8000;
 
 server.listen(
-    8000,
+    port,
     () => {
 
         console.log(
