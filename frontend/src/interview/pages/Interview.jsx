@@ -1,5 +1,5 @@
 import React, { useState,useEffect } from "react";
-import "../styles/interviews.scss";
+import "../styles/Interviews.scss";
 import { useInterview } from "../../features/interview/hooks/useInterview";
 import { useParams } from "react-router";
 
