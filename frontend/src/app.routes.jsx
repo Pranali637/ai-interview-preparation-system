@@ -7,7 +7,7 @@ import Interview from "./interview/pages/Interview"
 import MyActivity from "./interview/pages/MyActivity"
 import TextStartQuestion from "./mockInterview/pages/TextStartQuestion"
 import QuestionAnswer from "./mockInterview/pages/questionAnswer"
-import Result from "./mockInterview/pages/result"
+import Result from "./mockInterview/pages/Result"
 import CompleteMock from "./mockInterview/pages/CompleteMock"
 
 import { VoiceContext, VoiceProvider } from "./mockInterview/voiceService/service/voice.context"
