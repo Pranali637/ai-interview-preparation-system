@@ -59,16 +59,25 @@ async function finishVoiceInterivew(req,res){
 
 async function allMockInterviews(req,res){
     console.log(req.user);
-    
     const mockInterviewReports = await mockInterviewModel
     .find({ id: req.user.id })
     .populate("id");
+
     console.log(mockInterviewReports);
-    
+
     return res.json({
         "msg":"success",
         mockInterviewReports,
+    })
+}
 
+async function getMockById(req,res){
+    const mockInterviewId=req.params.id;
+    const response=await mockInterviewModel.findById(mockInterviewId)
+
+    return res.json({
+        msg:"success",
+        response
     })
 }
 

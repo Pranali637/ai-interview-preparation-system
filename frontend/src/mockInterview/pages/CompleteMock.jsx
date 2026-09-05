@@ -1,6 +1,7 @@
 import React from 'react'
 import useMock from '../hooks/useMock'
 import "../style/CompleteMock.css"
+import Navbar from '../../components/Navbar'
 
 const CompleteMock = () => {
 
@@ -14,7 +15,8 @@ const CompleteMock = () => {
     )
   }
 
-  return (
+  return (<>
+  <Navbar/>
     <div className="mock-container">
 
       <div className="header-card">
@@ -125,6 +127,7 @@ const CompleteMock = () => {
 
 
     </div>
+    </>
   )
 }
 

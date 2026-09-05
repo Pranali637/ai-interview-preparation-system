@@ -1779,24 +1779,27 @@ if (
         };
 
 
-    const allMockReportsfromApi=async ()=>{
-        try{
-    setLoading(true)
-    const response=await fetchAllMocks();
-    console.log("from useVoice:",response);
-    
-    setAllMockReports(response)
-        }
-        catch(err){
-            console.log(err.message);
-            
-        }finally{
-            setLoading(false)
-        }
-        
-      
-}
+    const allMockReportsfromApi = async () => {
+    try {
+        setLoading(true);
 
+        console.log("🔥 Calling fetchAllMocks...");
+
+        const response = await fetchAllMocks();
+
+        console.log("🔥 Response received:");
+        console.log(response);
+
+        setAllMockReports(response);
+
+    } catch (err) {
+        console.error("❌ Error in allMockReportsfromApi:");
+        console.error(err);
+        throw err; // important
+    } finally {
+        setLoading(false);
+    }
+};
 const getMockReportById=async({mockInterviewId})=>{
   try{
     setLoading(true)

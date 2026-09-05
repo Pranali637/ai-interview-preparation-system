@@ -244,13 +244,7 @@ wss.on("connection", (socket) => {
 
             }
 
-
-            /*
-            =================================================
-            STOP RECORDING
-            =================================================
-            */
-
+//STOP RECORDING
             if (
                 data.type ===
                 "STOP_RECORDING"
@@ -314,12 +308,7 @@ wss.on("connection", (socket) => {
 
 
                 try {
-
-                    /*
-                    =========================================
-                    COMBINE AUDIO CHUNKS
-                    =========================================
-                    */
+          //combine audio chunks
 
                     const audioBuffer =
                         Buffer.concat(
@@ -332,12 +321,7 @@ wss.on("connection", (socket) => {
                         audioBuffer.length
                     );
 
-
-                    /*
-                    =========================================
-                    SPEECH TO TEXT
-                    =========================================
-                    */
+//speech to text
 
                     console.log(
                         "Starting speech-to-text..."
@@ -356,12 +340,7 @@ wss.on("connection", (socket) => {
                         transcript
                     );
 
-
-                    /*
-                    =========================================
-                    SEND TRANSCRIPT TO FRONTEND
-                    =========================================
-                    */
+//SEND TRANSCRIPT TO FRONTEND
 
                     if (
                         socket.readyState ===
@@ -387,12 +366,7 @@ wss.on("connection", (socket) => {
 
                     }
 
-
-                    /*
-                    =========================================
-                    CLEAR AUDIO
-                    =========================================
-                    */
+         //clear audio
 
                     audioChunks = [];
 
@@ -427,11 +401,7 @@ wss.on("connection", (socket) => {
 
                 }
                 finally {
-
-                    /*
-                    Processing finished
-                    */
-
+            //processing finished
                     isProcessing = false;
 
 
@@ -449,13 +419,6 @@ wss.on("connection", (socket) => {
         }
     );
 
-
-    /*
-    ========================================================
-    CLOSE
-    ========================================================
-    */
-
     socket.on(
         "close",
         () => {
@@ -463,11 +426,7 @@ wss.on("connection", (socket) => {
             console.log(
                 "WebSocket client disconnected"
             );
-
-
-            /*
-            Clean state
-            */
+              //cleaned state
 
             audioChunks = [];
 
@@ -475,14 +434,7 @@ wss.on("connection", (socket) => {
 
         }
     );
-
-
-    /*
-    ========================================================
-    ERROR
-    ========================================================
-    */
-
+   //error
     socket.on(
         "error",
         (error) => {
@@ -496,13 +448,7 @@ wss.on("connection", (socket) => {
     );
 
 });
-
-
-/*
-============================================================
-START SERVER
-============================================================
-*/
+//start server
 const OpenAI = require("openai");
 
 const ai = new OpenAI({

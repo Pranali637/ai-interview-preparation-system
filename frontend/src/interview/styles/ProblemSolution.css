@@ -1,0 +1,546 @@
+.problem-solution {
+  width: 100%;
+  position: relative;
+
+  padding: 120px 0 110px;
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(99, 102, 241, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(6, 182, 212, 0.08),
+      transparent 30%
+    ),
+    #080a16;
+
+  color: white;
+
+  overflow: hidden;
+}
+
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.ps-header {
+  width: min(800px, 90%);
+
+  margin: 0 auto 70px;
+
+  text-align: center;
+}
+
+
+.ps-label {
+  display: inline-block;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  color: #67e8f9;
+
+  margin-bottom: 18px;
+}
+
+
+.ps-header h2 {
+  font-size: clamp(36px, 4vw, 55px);
+
+  line-height: 1.1;
+
+  letter-spacing: -2px;
+
+  margin-bottom: 20px;
+}
+
+
+.ps-header h2 span {
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #818cf8,
+    #c084fc
+  );
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+.ps-header p {
+  max-width: 650px;
+
+  margin: auto;
+
+  color: #8b93a7;
+
+  font-size: 16px;
+
+  line-height: 1.7;
+}
+
+
+/* ========================= */
+/* MAIN CONTAINER */
+/* ========================= */
+
+.ps-container {
+  width: min(1200px, 90%);
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 1fr 70px 1fr;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.problem-card,
+.solution-card {
+  min-height: 430px;
+
+  padding: 30px;
+
+  border-radius: 22px;
+
+  position: relative;
+
+  transition: transform 0.35s ease,
+              border-color 0.35s ease;
+}
+
+
+.problem-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(127, 29, 29, 0.12),
+      rgba(15, 23, 42, 0.8)
+    );
+
+  border: 1px solid rgba(248, 113, 113, 0.12);
+}
+
+
+.solution-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(6, 78, 59, 0.12),
+      rgba(15, 23, 42, 0.8)
+    );
+
+  border: 1px solid rgba(52, 211, 153, 0.14);
+}
+
+
+.problem-card:hover {
+  transform: translateY(-7px);
+
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+
+.solution-card:hover {
+  transform: translateY(-7px);
+
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+
+/* ========================= */
+/* CARD TOP */
+/* ========================= */
+
+.card-top {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 22px;
+
+  font-weight: 700;
+}
+
+
+.problem-icon {
+  color: #fca5a5;
+
+  background: rgba(239, 68, 68, 0.1);
+
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+
+.solution-icon {
+  color: #67e8f9;
+
+  background: rgba(6, 182, 212, 0.1);
+
+  border: 1px solid rgba(6, 182, 212, 0.15);
+
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.08);
+}
+
+
+.card-label {
+  display: block;
+
+  font-size: 9px;
+
+  letter-spacing: 1.5px;
+
+  color: #64748b;
+
+  margin-bottom: 5px;
+}
+
+
+.card-top h3 {
+  font-size: 20px;
+
+  color: #e5e7eb;
+}
+
+
+/* ========================= */
+/* LISTS */
+/* ========================= */
+
+.problem-list,
+.solution-list {
+  padding-top: 10px;
+}
+
+
+.problem-item,
+.solution-item {
+  display: flex;
+
+  gap: 15px;
+
+  padding: 20px 5px;
+}
+
+
+.problem-item + .problem-item,
+.solution-item + .solution-item {
+  border-top: 1px solid rgba(255,255,255,0.045);
+}
+
+
+.cross,
+.check {
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 17px;
+
+  font-weight: 700;
+}
+
+
+.cross {
+  color: #f87171;
+
+  background: rgba(239,68,68,0.08);
+}
+
+
+.check {
+  color: #34d399;
+
+  background: rgba(52,211,153,0.08);
+}
+
+
+.problem-item strong,
+.solution-item strong {
+  display: block;
+
+  font-size: 14px;
+
+  color: #dbe2ec;
+
+  margin-bottom: 7px;
+}
+
+
+.problem-item p,
+.solution-item p {
+  color: #727c90;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* ========================= */
+/* CENTER CONNECTOR */
+/* ========================= */
+
+.ps-connector {
+  height: 430px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.connector-line {
+  width: 1px;
+
+  flex: 1;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(99,102,241,0.35),
+      transparent
+    );
+}
+
+
+.connector-circle {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #67e8f9;
+
+  background: #11152a;
+
+  border: 1px solid rgba(103,232,249,0.25);
+
+  box-shadow:
+    0 0 25px rgba(103,232,249,0.12);
+
+  animation: connectorPulse 2.5s infinite;
+}
+
+
+@keyframes connectorPulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 15px rgba(103,232,249,0.08);
+  }
+
+  50% {
+    box-shadow:
+      0 0 35px rgba(103,232,249,0.25);
+  }
+
+}
+
+
+/* ========================= */
+/* BOTTOM STATEMENT */
+/* ========================= */
+
+.ps-bottom {
+  width: min(1000px, 90%);
+
+  margin: 70px auto 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+}
+
+
+.ps-line {
+  height: 1px;
+
+  flex: 1;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,0.12)
+    );
+}
+
+
+.ps-line:last-child {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.12),
+      transparent
+    );
+}
+
+
+.ps-bottom p {
+  margin: 0;
+
+  white-space: nowrap;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+
+.ps-bottom p span {
+  color: #cbd5e1;
+
+  font-weight: 600;
+}
+
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 900px) {
+
+  .ps-container {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+  }
+
+
+  .ps-connector {
+    height: 50px;
+
+    flex-direction: row;
+
+    width: 100%;
+  }
+
+
+  .connector-line {
+    width: auto;
+
+    height: 1px;
+  }
+
+
+  .problem-card,
+  .solution-card {
+    min-height: auto;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .problem-solution {
+    padding: 80px 0;
+  }
+
+
+  .ps-header h2 {
+    letter-spacing: -1px;
+  }
+
+
+  .ps-header p {
+    font-size: 14px;
+  }
+
+
+  .problem-card,
+  .solution-card {
+    padding: 22px;
+  }
+
+
+  .card-top h3 {
+    font-size: 18px;
+  }
+
+
+  .problem-item,
+  .solution-item {
+    gap: 10px;
+  }
+
+
+  .ps-bottom {
+    margin-top: 50px;
+  }
+
+
+  .ps-bottom p {
+    white-space: normal;
+
+    text-align: center;
+  }
+
+}

@@ -9,10 +9,11 @@ import TextStartQuestion from "./mockInterview/pages/TextStartQuestion"
 import QuestionAnswer from "./mockInterview/pages/questionAnswer"
 import Result from "./mockInterview/pages/Result"
 import CompleteMock from "./mockInterview/pages/CompleteMock"
-
+import Profile from "./interview/pages/Profile"
 import { VoiceContext, VoiceProvider } from "./mockInterview/voiceService/service/voice.context"
 import QuestionAnswerAudio from "./mockInterview/voiceService/pages/QuestionAnswerAudio"
 import AllMockInterviews from "./mockInterview/voiceService/pages/AllMockInterviews"
+import Features from "./interview/pages/Features"
 
 
 export const router=createBrowserRouter([
@@ -24,9 +25,14 @@ export const router=createBrowserRouter([
         path:"/register",
         element:<Register/>
 },
+
 {
         path:"/",
         element:<Protected><Home/></Protected>
+},
+{
+        path:"/Features",
+        element:<Protected><Features/></Protected>
 },{
         path:`/interview/:id`,
         element:<Protected><Interview/></Protected>
@@ -68,5 +74,8 @@ export const router=createBrowserRouter([
 ,{
         path:`/allMocks`,
         element:<Protected><AllMockInterviews/></Protected>
+},{
+        path:`/Profile`,
+        element:<Protected><Profile/></Protected>
 }
 ])

@@ -1,128 +1,1157 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+/* =====================================================
+   PAGE
+===================================================== */
+
+.mock-page {
+  position: relative;
+  min-height: calc(100vh - 70px);
+
+  padding: 70px 6%;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  background: #070b14;
+  color: #ffffff;
 }
 
-.mock-page{
 
-    min-height:100vh;
+/* =====================================================
+   BACKGROUND
+===================================================== */
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+.mock-bg-grid {
+  position: absolute;
+  inset: 0;
 
-     background: linear-gradient(135deg, #1d2a4a, #111827, #1e293b);
-}
-
-.mock-card{
-
-    width:520px;
-
-    background:linear-gradient(
-        135deg,
-       #ffffff,#cac4e5
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
     );
 
-    padding:40px;
+  background-size: 60px 60px;
 
-    border-radius:18px;
+  pointer-events: none;
+}
+
+.mock-bg-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  filter: blur(140px);
+
+  pointer-events: none;
+}
+
+.mock-bg-glow-1 {
+  left: -200px;
+  top: -200px;
+
+  background: rgba(82, 101, 230, 0.13);
+}
+
+.mock-bg-glow-2 {
+  right: -200px;
+  bottom: -250px;
+
+  background: rgba(86, 111, 255, 0.08);
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.mock-container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1250px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 0.85fr 1.15fr;
+
+  gap: 80px;
+
+  align-items: center;
+}
+
+
+/* =====================================================
+   LEFT SIDE
+===================================================== */
+
+.mock-left {
+  max-width: 510px;
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.mock-label {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 25px;
+
+  color: #8290ff;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+}
+
+.mock-label span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #8290ff;
+
+  box-shadow:
+    0 0 12px rgba(130, 144, 255, 0.8);
+}
+
+
+/* =====================================================
+   MAIN HEADING
+===================================================== */
+
+.mock-left h1 {
+  margin: 0;
+
+  font-size: clamp(50px, 5vw, 70px);
+
+  line-height: 1.04;
+
+  letter-spacing: -3px;
+
+  font-weight: 750;
+}
+
+.mock-left h1 span {
+  color: #8290ff;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.mock-description {
+  max-width: 490px;
+
+  margin: 28px 0 42px;
+
+  color: #9aa5b8;
+
+  font-size: 18px;
+
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   SIMPLE STEPS
+===================================================== */
+
+.simple-steps {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 26px;
+}
+
+.simple-step {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 16px;
+}
+
+
+/* NUMBER */
+
+.step-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(130, 144, 255, 0.3);
+
+  border-radius: 11px;
+
+  background: rgba(130, 144, 255, 0.08);
+
+  color: #8290ff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+
+/* STEP TITLE */
+
+.simple-step strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #e1e5ee;
+
+  font-size: 16px;
+
+  font-weight: 650;
+}
+
+
+/* STEP DESCRIPTION */
+
+.simple-step p {
+  margin: 0;
+
+  max-width: 380px;
+
+  color: #7d899d;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   RIGHT CARD
+===================================================== */
+
+.mock-card {
+  width: 100%;
+
+  padding: 38px;
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+
+  border-radius: 26px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(25px);
+
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.42);
+}
+
+
+/* =====================================================
+   CARD HEADING
+===================================================== */
+
+.card-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding-bottom: 25px;
+
+  margin-bottom: 30px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-heading h2 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+
+  font-size: 29px;
+
+  letter-spacing: -0.8px;
+}
+
+.card-heading p {
+  margin: 0;
+
+  color: #8b96aa;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/* AI ICON */
+
+.ai-symbol {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(130, 144, 255, 0.25);
+
+  border-radius: 14px;
+
+  background: rgba(130, 144, 255, 0.1);
+
+  color: #8290ff;
+
+  font-size: 21px;
+}
+
+
+/* =====================================================
+   SETUP SECTION
+===================================================== */
+
+.setup-section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 13px;
+
+  margin-bottom: 14px;
+}
+
+
+/* NUMBER */
+
+.section-number {
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(130, 144, 255, 0.12);
+
+  color: #8290ff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+
+/* SECTION TITLE */
+
+.section-title h3 {
+  margin: 0 0 5px;
+
+  color: #e1e5ed;
+
+  font-size: 17px;
+
+  font-weight: 650;
+}
+
+
+/* SECTION DESCRIPTION */
+
+.section-title p {
+  margin: 0;
+
+  color: #7d899d;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   SELECT
+===================================================== */
+
+/* =========================================
+   SETUP SECTION
+========================================= */
+
+.setup-section {
+    width: 100%;
+    margin-bottom: 36px;
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+/* Number circle */
+.section-number {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(83, 91, 220, 0.18);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+
+    color: #7f88ff;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Title */
+.section-title h3 {
+    margin: 0;
+
+    color: #f1f3ff;
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Description */
+.section-title p {
+    margin: 5px 0 0;
+
+    color: #929bb5;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   SELECT BOX
+========================================= */
+
+.select-box {
+    position: relative;
+    width: 100%;
+}
+
+/* Select */
+.select-box select {
+    width: 100%;
+    height: 66px;
+
+    padding: 0 55px 0 20px;
+
+    border: 1px solid #5964bd;
+    border-radius: 14px;
+
+    outline: none;
+
+    background: #222a42;
+    color: #e8ebf7;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    appearance: none;
+
+    transition: all 0.25s ease;
+}
+
+.select-box select:hover {
+    border-color: #737cff;
+    background: #252e49;
+}
+
+.select-box select:focus {
+    border-color: #7c83ff;
 
     box-shadow:
-    0 15px 40px rgba(0,0,0,.12);
+        0 0 0 3px rgba(99, 102, 241, 0.12),
+        0 0 20px rgba(99, 102, 241, 0.08);
 }
 
-.mock-card h1{
 
-    text-align:center;
-
-    color:#14024e;
-
-    margin-bottom:10px;
+/* Dropdown options */
+.select-box select option {
+    background: #1d2438;
+    color: #f1f3ff;
 }
 
-.subtitle{
-     font-weight: bold;
-    text-align:center;
-     font-size: 17px;
-    color:#5f4099;
 
-    margin-bottom:35px;
+/* =========================================
+   DROPDOWN ARROW
+========================================= */
+
+.select-box > span {
+    position: absolute;
+
+    right: 22px;
+    top: 22px;
+
+    color: #9da6c3;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    pointer-events: none;
+
+    transition: transform 0.2s ease;
 }
 
-.form-group{
 
-    margin-bottom:22px;
+/* =========================================
+   GENERATE REPORT AREA
+========================================= */
 
-    display:flex;
+.select-box > div {
+    margin-top: 14px;
 
-    flex-direction:column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
 }
 
-.form-group label{
+.select-box > div p {
+    margin: 0;
 
-    margin-bottom:8px;
+    color: #a1a9bf;
 
-    font-weight:600;
+    font-size: 15px;
+    font-weight: 500;
 
-    color:#0e0570;
+    line-height: 1.5;
 }
 
-.form-group select{
 
-    height:48px;
+/* =========================================
+   GENERATE REPORT BUTTON
+========================================= */
 
-    border:1px solid #cbd5e1;
+.select-box > div button {
+    flex-shrink: 0;
 
-    border-radius:10px;
-  
-    padding:0 14px;
+    min-height: 42px;
 
-    font-size:17px;
-  font-weight: 600;
-    outline:none;
+    padding: 0 18px;
 
-    transition:.25s;
+    border: 1px solid rgba(124, 131, 255, 0.35);
+    border-radius: 9px;
+
+    background: rgba(99, 102, 241, 0.12);
+
+    color: #aeb4ff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
 }
 
-.form-group select:focus{
+.select-box > div button:hover {
+    background: rgba(99, 102, 241, 0.2);
 
-    border-color:#e4e1e4;
-    
-    box-shadow:0 0 0 3px rgba(79,70,229,.15);
+    border-color: #7c83ff;
+
+    color: #ffffff;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 18px rgba(99, 102, 241, 0.15);
 }
 
-button{
-
-    width:100%;
-
-    height:50px;
-
-    border:none;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    color:white;
-
-    background:#050d5b;
-
-    transition:.25s;
+.select-box > div button:active {
+    transform: translateY(0);
 }
 
-button:hover{
 
-    background:#0c4672;
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .section-title h3 {
+        font-size: 18px;
+    }
+
+    .section-title p {
+        font-size: 14px;
+    }
+
+    .select-box select {
+        height: 60px;
+        font-size: 15px;
+    }
+
+    .select-box > div {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .select-box > div button {
+        width: 100%;
+    }
 }
 
-button:disabled{
+/* =====================================================
+   DIFFICULTY
+===================================================== */
 
-    background:#94a3b8;
+.difficulty-row {
+  display: grid;
 
-    cursor:not-allowed;
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 10px;
+}
+
+.difficulty {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-height: 72px;
+
+  padding: 13px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #ffffff;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.difficulty:hover {
+  border-color: rgba(130, 144, 255, 0.35);
+
+  transform: translateY(-1px);
+}
+
+.difficulty.selected {
+  border-color: #8290ff;
+
+  background: rgba(130, 144, 255, 0.1);
+
+  box-shadow:
+    0 0 20px rgba(130, 144, 255, 0.07);
+}
+
+
+/* DOT */
+
+.difficulty-dot {
+  width: 10px;
+  height: 10px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #596478;
+}
+
+.difficulty.selected .difficulty-dot {
+  background: #8290ff;
+
+  box-shadow:
+    0 0 10px rgba(130, 144, 255, 0.8);
+}
+
+
+/* DIFFICULTY TITLE */
+
+.difficulty strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #c4cbd7;
+
+  font-size: 14px;
+}
+
+.difficulty.selected strong {
+  color: #ffffff;
+}
+
+
+/* DIFFICULTY DESCRIPTION */
+
+.difficulty small {
+  color: #7d899d;
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+
+/* CHECK */
+
+.selected-check {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #8290ff;
+
+  color: #ffffff;
+
+  font-size: 10px;
+}
+
+
+/* =====================================================
+   INTERVIEW MODE
+===================================================== */
+
+.mode-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 10px;
+}
+
+.mode {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  min-height: 76px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.mode:hover {
+  border-color: rgba(130, 144, 255, 0.35);
+
+  transform: translateY(-1px);
+}
+
+.mode.selected {
+  border-color: #8290ff;
+
+  background: rgba(130, 144, 255, 0.1);
+
+  box-shadow:
+    0 0 20px rgba(130, 144, 255, 0.06);
+}
+
+
+/* MODE ICON */
+
+.mode-symbol {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  color: #798498;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.mode.selected .mode-symbol {
+  background: rgba(130, 144, 255, 0.16);
+
+  color: #8290ff;
+}
+
+
+/* MODE TITLE */
+
+.mode-info strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #c1c8d4;
+
+  font-size: 14px;
+}
+
+.mode.selected .mode-info strong {
+  color: #ffffff;
+}
+
+
+/* MODE DESCRIPTION */
+
+.mode-info span {
+  color: #7d899d;
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+
+/* CHECK */
+
+.mode-check {
+  position: absolute;
+
+  top: 9px;
+  right: 9px;
+
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #8290ff;
+
+  color: white;
+
+  font-size: 10px;
+}
+
+
+/* =====================================================
+   START BUTTON
+===================================================== */
+
+.start-button {
+  width: 100%;
+
+  height: 60px;
+
+  margin-top: 5px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6676e8,
+      #8290ff
+    );
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 35px rgba(100, 115, 230, 0.25);
+
+  transition: 0.25s ease;
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 16px 45px rgba(100, 115, 230, 0.38);
+}
+
+.start-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.start-button:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+.start-button > span {
+  font-size: 21px;
+
+  transition: 0.25s ease;
+}
+
+.start-button:hover > span {
+  transform: translateX(4px);
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.loading-spinner {
+  width: 18px;
+  height: 18px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =====================================================
+   BOTTOM HINT
+===================================================== */
+
+.start-hint {
+  margin: 13px 0 0;
+
+  text-align: center;
+
+  color: #687488;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1050px) {
+
+  .mock-container {
+    grid-template-columns: 1fr;
+
+    max-width: 720px;
+
+    gap: 55px;
+  }
+
+  .mock-left {
+    max-width: 650px;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+  .mock-page {
+    padding: 50px 18px;
+  }
+
+  .mock-left h1 {
+    font-size: 44px;
+
+    letter-spacing: -2px;
+  }
+
+  .mock-description {
+    font-size: 16px;
+  }
+
+  .mock-card {
+    padding: 23px;
+
+    border-radius: 20px;
+  }
+
+  .card-heading h2 {
+    font-size: 23px;
+  }
+
+  .card-heading p {
+    font-size: 13px;
+  }
+
+  .ai-symbol {
+    width: 40px;
+    height: 40px;
+  }
+
+  .difficulty-row {
+    grid-template-columns: 1fr;
+  }
+
+  .difficulty {
+    min-height: 62px;
+  }
+
+  .mode-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mode {
+    min-height: 66px;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 400px) {
+
+  .mock-page {
+    padding: 40px 14px;
+  }
+
+  .mock-left h1 {
+    font-size: 38px;
+  }
+
+  .mock-description {
+    font-size: 15px;
+  }
+
+  .simple-step p {
+    font-size: 13px;
+  }
+
+  .mock-card {
+    padding: 19px;
+  }
+
+  .section-title h3 {
+    font-size: 15px;
+  }
+
+  .section-title p {
+    font-size: 12px;
+  }
+
+  .start-button {
+    font-size: 14px;
+  }
+
 }

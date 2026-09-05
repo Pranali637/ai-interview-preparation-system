@@ -49,6 +49,16 @@ export const useAuth=()=>{
         setLoading(false)
     }
 
+
+    const logoutHook=async()=>{
+
+        try{
+          setUser(null)
+        }catch(err){
+         console.log(err);
+         
+        }
+    }
     useEffect(() => {
     const getAndSetuser=async()=>{
         try {
@@ -65,5 +75,5 @@ export const useAuth=()=>{
 }, [])
 
 
-    return {user,loading,handleRegister,handleLogin,handleLogout,errors, setError}
+    return {user,loading,handleRegister,handleLogin,handleLogout,errors, setError,logoutHook}
 }

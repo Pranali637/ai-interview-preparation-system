@@ -2,7 +2,7 @@ import axios from "axios"
 
 
 const api=axios.create({
-    baseURL:import.meta.env.VITE_BACKEND_URL,
+    baseURL:import.meta.env.VITE_BACKEND_URL || "http://localhost:8000",
     withCredentials:true
 })
 
@@ -39,18 +39,17 @@ export async function login({email,password}){
 export async function logout(){
 try {
     const response=await api.get("/api/auth/logout")
-return response.data
-} catch (error) {
+    return response.data
+}  catch (error) {
     console.log(error);
-    
 }
 }
 
 export async function getme(){
     try {
         const response=await api.get("/api/auth/getme",)
-return response.data
+        return response.data
     } catch (error) {
-         console.log(error);
+        console.log(error);
     }
 }

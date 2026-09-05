@@ -2,11 +2,11 @@ import React, { useState,useEffect } from "react";
 import "../styles/Interviews.scss";
 import { useInterview } from "../../features/interview/hooks/useInterview";
 import { useParams } from "react-router";
-
+import { useNavigate } from "react-router-dom";
 function Interview() {
 
 const { report, loading ,getReportById} = useInterview();
-
+const navigate=useNavigate()
 
 const {id}=useParams()
 
@@ -14,7 +14,6 @@ useEffect(()=>{
 if(id){
     getReportById(id)
 }
-
 },[id])
 
 
@@ -211,7 +210,18 @@ if(id){
         </aside>
 
       </div>
+ <div className="report-actions">
 
+  <button onClick={() => navigate("/Features")}>
+    Go back
+    <span>→</span>
+  </button>
+
+  <button onClick={() => navigate("/mockInterview")}>
+    + Attend Interview
+  </button>
+
+</div>
 
      
     </main>

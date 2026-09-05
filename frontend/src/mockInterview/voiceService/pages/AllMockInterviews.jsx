@@ -19,8 +19,17 @@ const AllMockInterviews = () => {
     const { user } = useAuth();
 
     useEffect(() => {
-        allMockReportsfromApi();
-    }, []);
+    const fetchMockReports = async () => {
+        try {
+            await allMockReportsfromApi();
+            console.log("Mock interview reports fetched successfully");
+        } catch (error) {
+            console.error("Failed to fetch mock interview reports:", error);
+        }
+    };
+
+    fetchMockReports();
+}, []);
 
 
     if (loading) {
@@ -39,14 +48,11 @@ const AllMockInterviews = () => {
     "Voice-Text"
   ]
 
-    
-
-
     return (
-        <><Navbar/>
+        <>
+        <Navbar/>
 
-                 
-        <div className="mock-container">
+<div className="mock-container">
                     
             {/* Header */}
 

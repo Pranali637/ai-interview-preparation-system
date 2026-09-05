@@ -299,15 +299,18 @@ ${question}
 
     } catch (error) {
 
-        console.error(
-            "Speech generation error:",
-            error.message
-        );
+    console.error("=================================");
+    console.error("❌ SPEECH GENERATION FAILED");
+    console.error("=================================");
 
+    console.error("Message:", error.message);
+    console.error("Name:", error.name);
+    console.error("Status:", error.status);
+    console.error("Code:", error.code);
+    console.error("Full error:", error);
 
-        throw error;
-
-    }
+    throw error;
+}
 
 }
 

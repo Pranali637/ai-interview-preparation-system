@@ -11,7 +11,7 @@ const [question, setQuestion] = useState("")
      const [interviewType,setInterviewType] = useState("Text-Text")
      const [loading, setLoading] = useState(false)
      const [answer, setAnswer] = useState("")
-     const [score, setScore] = useState(0)
+     const [score, setScore] = useState(null)
      const [feedback, setFeedback] = useState("")
       
      const [stopAllowed, setStopAllowed] = useState(false)

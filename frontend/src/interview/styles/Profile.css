@@ -1,0 +1,774 @@
+/* =========================================
+   PROFILE PAGE
+========================================= */
+
+.profile-page {
+  min-height: 100vh;
+  padding: 32px;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(0, 190, 210, 0.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(139, 92, 246, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #06141f 0%,
+      #082936 48%,
+      #21152f 100%
+    );
+
+  color: #e2e8f0;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.profile-header {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+}
+
+.profile-header h1 {
+  margin: 0;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  color: #f8fafc;
+
+  letter-spacing: -0.5px;
+}
+
+.profile-header p {
+  margin: 7px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   EDIT BUTTON
+========================================= */
+
+.edit-profile-btn {
+  border: 1px solid rgba(45, 212, 191, 0.35);
+
+  background:
+    linear-gradient(
+      135deg,
+      #0891b2,
+      #2563eb
+    );
+
+  color: #ffffff;
+
+  padding: 11px 18px;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 22px rgba(8, 145, 178, 0.22);
+
+  transition: all 0.2s ease;
+}
+
+.edit-profile-btn:hover {
+  transform: translateY(-1px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #06b6d4,
+      #3b82f6
+    );
+
+  box-shadow:
+    0 10px 26px rgba(8, 145, 178, 0.32);
+}
+
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.profile-card {
+  max-width: 1100px;
+
+  margin: auto;
+
+  background:
+    rgba(8, 30, 42, 0.94);
+
+  border: 1px solid rgba(100, 180, 200, 0.18);
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.28);
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+
+/* Top gradient line */
+
+.profile-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 4px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #06b6d4,
+      #3b82f6,
+      #8b5cf6
+    );
+}
+
+
+/* =========================================
+   PHOTO SECTION
+========================================= */
+
+.profile-photo-section {
+  padding: 30px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(8, 54, 68, 0.95),
+      rgba(24, 32, 58, 0.95)
+    );
+
+  border-bottom:
+    1px solid rgba(148, 163, 184, 0.14);
+}
+
+
+/* =========================================
+   PHOTO
+========================================= */
+
+.profile-photo {
+  width: 92px;
+  height: 92px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #164e63,
+      #312e81
+    );
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border:
+    4px solid #0e7490;
+
+  box-shadow:
+    0 0 0 4px rgba(34, 211, 238, 0.08),
+    0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.profile-photo span {
+  font-size: 34px;
+
+  font-weight: 800;
+
+  color: #67e8f9;
+}
+
+
+/* =========================================
+   UPLOAD BUTTON
+========================================= */
+
+.upload-photo-btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 10px 15px;
+
+  border:
+    1px solid rgba(103, 232, 249, 0.35);
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  color: #67e8f9;
+
+  background:
+    rgba(8, 51, 65, 0.8);
+
+  transition: all 0.2s ease;
+}
+
+.upload-photo-btn:hover {
+  background:
+    rgba(14, 116, 144, 0.28);
+
+  border-color:
+    rgba(103, 232, 249, 0.65);
+}
+
+.profile-photo-section small {
+  color: #7f9aaa;
+
+  font-size: 11px;
+}
+
+
+/* =========================================
+   PROFILE SECTIONS
+========================================= */
+
+.profile-section {
+  padding: 30px;
+
+  background:
+    rgba(7, 29, 41, 0.88);
+
+  border-bottom:
+    1px solid rgba(148, 163, 184, 0.13);
+
+  position: relative;
+}
+
+
+/* Blue section indicator */
+
+.profile-section:nth-child(2)::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 30px;
+
+  width: 4px;
+  height: 48px;
+
+  border-radius:
+    0 5px 5px 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #06b6d4,
+      #2563eb
+    );
+}
+
+
+/* Purple section indicator */
+
+.profile-section:nth-child(3)::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 30px;
+
+  width: 4px;
+  height: 48px;
+
+  border-radius:
+    0 5px 5px 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #8b5cf6,
+      #a855f7
+    );
+}
+
+
+/* Green section indicator */
+
+.profile-section:nth-child(4)::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 30px;
+
+  width: 4px;
+  height: 48px;
+
+  border-radius:
+    0 5px 5px 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #10b981,
+      #14b8a6
+    );
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-title {
+  margin-bottom: 24px;
+}
+
+.section-title h2 {
+  margin: 0;
+
+  font-size: 18px;
+
+  font-weight: 800;
+
+  color: #f1f5f9;
+}
+
+.section-title p {
+  margin: 5px 0 0;
+
+  font-size: 13px;
+
+  color: #8195a5;
+}
+
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.form-group label {
+  margin-bottom: 8px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  color: #cbd5e1;
+}
+
+.optional {
+  margin-left: 7px;
+
+  padding: 2px 6px;
+
+  border-radius: 5px;
+
+  background:
+    rgba(100, 116, 139, 0.18);
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  color: #94a3b8;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.form-group input,
+.form-group select {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 12px 13px;
+
+  border:
+    1px solid rgba(100, 160, 180, 0.25);
+
+  border-radius: 9px;
+
+  outline: none;
+
+  font-size: 13px;
+
+  color: #e2e8f0;
+
+  /* NO WHITE BACKGROUND */
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(15, 52, 66, 0.95),
+      rgba(18, 40, 57, 0.95)
+    );
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+
+/* Placeholder */
+
+.form-group input::placeholder {
+  color: #718797;
+}
+
+
+/* Hover */
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color:
+    rgba(45, 212, 191, 0.45);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(17, 61, 76, 0.98),
+      rgba(21, 45, 63, 0.98)
+    );
+}
+
+
+/* Focus */
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #22d3ee;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(12, 63, 78, 0.98),
+      rgba(25, 44, 70, 0.98)
+    );
+
+  box-shadow:
+    0 0 0 3px
+    rgba(34, 211, 238, 0.10),
+
+    0 0 18px
+    rgba(34, 211, 238, 0.06);
+}
+
+
+/* Disabled */
+
+.form-group input:disabled,
+.form-group select:disabled {
+  background:
+    rgba(15, 39, 51, 0.75);
+
+  color: #94a3b8;
+
+  border-color:
+    rgba(100, 116, 139, 0.18);
+
+  cursor: default;
+}
+
+
+/* Select arrow */
+
+.form-group select {
+  color-scheme: dark;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   HELP TEXT
+========================================= */
+
+.form-group small {
+  margin-top: 6px;
+
+  font-size: 11px;
+
+  color: #718797;
+}
+
+
+/* =========================================
+   BOTTOM ACTIONS
+========================================= */
+
+.profile-actions {
+  padding: 22px 30px;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(6, 30, 42, 0.98),
+      rgba(26, 20, 40, 0.98)
+    );
+
+  border-top:
+    1px solid rgba(148, 163, 184, 0.12);
+}
+
+  #Text{
+   font-size: 22px;
+   color: antiquewhite;
+}
+
+/* =========================================
+   CANCEL BUTTON
+========================================= */
+
+.cancel-btn {
+  padding: 11px 19px;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  background:
+    rgba(30, 50, 62, 0.85);
+
+  color: #cbd5e1;
+
+  border:
+    1px solid rgba(148, 163, 184, 0.25);
+
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background:
+    rgba(51, 65, 85, 0.9);
+
+  border-color:
+    rgba(148, 163, 184, 0.4);
+}
+
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.save-profile-btn {
+  padding: 11px 20px;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  border: none;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0891b2,
+      #2563eb,
+      #4f46e5
+    );
+
+  box-shadow:
+    0 7px 18px
+    rgba(37, 99, 235, 0.24);
+
+  transition: all 0.2s ease;
+}
+
+.save-profile-btn:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 10px 24px
+    rgba(37, 99, 235, 0.34);
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.profile-section:last-child {
+  border-bottom: none;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .profile-page {
+    padding: 18px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .edit-profile-btn {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+
+  .profile-photo-section {
+    flex-wrap: wrap;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .cancel-btn,
+  .save-profile-btn {
+    width: 100%;
+  }
+}
+/* =========================================
+   DARK SELECT DROPDOWN OPTIONS
+========================================= */
+
+.form-group select {
+  color: #e2e8f0;
+  background-color: #0f3442;
+  color-scheme: dark;
+}
+
+/* Dropdown options */
+.form-group select option {
+  background-color: #0f3442;
+  color: #e2e8f0;
+}
+
+/* Selected option */
+.form-group select option:checked {
+  background-color: #164e63;
+  color: #67e8f9;
+}
+.profile-header .text {
+  margin-top: 10px;
+
+  color: #67e8f9;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  background: rgba(34, 211, 238, 0.08);
+
+  border: 1px solid rgba(34, 211, 238, 0.18);
+
+  padding: 8px 12px;
+
+  border-radius: 7px;
+
+  display: inline-block;
+}

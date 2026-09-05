@@ -235,81 +235,213 @@ const json = JSON.parse(
  }
 }
 
-async function finalResult({mockInterviewId}){
-    const response=await mockInterviewModel.findById(mockInterviewId)
 
-    if(!response){
+
+async function finalResult({ mockInterviewId }) {
+
+    const response = await mockInterviewModel.findById(mockInterviewId);
+
+    if (!response) {
         throw new Error("Invalid Mock Interview ID");
     }
-    
-   const prompt = `
-You are an experienced technical interviewer.
 
-Below is the complete mock interview of a candidate.
+    const prompt = `
+You are an experienced technical interviewer evaluating a candidate's mock interview.
 
-Interview Details:
+Your evaluation MUST be based ONLY on the candidate's actual answers.
+
+IMPORTANT SCORING RULES:
+
+1. An empty, null, undefined, or whitespace-only answer MUST receive a score of 0.
+2. NEVER give points for an unanswered question.
+3. NEVER assume what the candidate might have answered.
+4. NEVER infer knowledge that is not demonstrated in the candidate's answer.
+5. If ALL questions have empty answers, the overallScore MUST be 0.
+6. If some questions are unanswered, those questions contribute 0 to the overall performance.
+7. The overall score must reflect the candidate's demonstrated performance, not the potential of the candidate.
+8. A candidate who answers poorly may receive a low score.
+9. A candidate who provides no answers MUST NOT receive 1, 2, or any other positive score.
+10. The score must be between 0 and 10.
+
+INTERVIEW DETAILS:
+
 ${JSON.stringify(response.questions, null, 2)}
 
-Evaluate the candidate's overall interview performance based on:
-- Quality of answers
-- Technical knowledge
-- Communication clarity
-- Consistency across all questions
-- Problem-solving ability
+Evaluate the candidate using:
 
-Generate ONLY valid JSON.
+- Technical Knowledge
+- Answer Quality
+- Problem Solving
+- Communication
+- Consistency
+- Interview Readiness
+
+SCORING GUIDELINE:
+
+0 = No answer / interview not attempted
+1-2 = Very poor demonstrated performance
+3-4 = Significant weaknesses
+5 = Basic / average performance
+6-7 = Good performance
+8-9 = Very strong performance
+10 = Exceptional performance
+
+SPECIAL CASE:
+
+If every candidate answer is empty, return exactly:
 
 {
-  "overallScore": 8,
-  "OverAllFeedback": 
-   [
-    "Strong understanding of JavaScript and React fundamentals.",
-    "Improve backend concepts such as authentication and middleware.",
-    "Practice explaining concepts with more practical examples."
+  "overallScore": 0,
+  "OverAllFeedback": [
+    "No answers were provided during the interview.",
+    "The interview could not be meaningfully evaluated because the questions were left unanswered.",
+    "Complete the interview and provide answers to each question to receive a meaningful performance score."
   ]
-  
 }
 
-Rules:
-- overallScore must be an integer between 0 and 10.
-- OverAllFeedback must contain exactly 3 short bullet points.
-- The first point should highlight the candidate's strongest area.
-- The second point should mention the biggest area for improvement.
-- The third point should provide a practical suggestion for future preparation.
-- Do not return any text outside the JSON.
+For interviews where at least one answer exists:
+
+- Evaluate ONLY the answers that were actually provided.
+- Unanswered questions receive 0.
+- Do not reward unanswered questions.
+- Do not assume missing answers.
+- Give exactly 3 short feedback points:
+  1. Strongest demonstrated area
+  2. Biggest weakness
+  3. One practical improvement recommendation
+
+Return ONLY valid JSON.
+
+Required format:
+
+{
+  "overallScore": 7,
+  "OverAllFeedback": [
+    "Strong understanding of ...",
+    "Needs improvement in ...",
+    "Practice ... to improve ..."
+  ]
+}
+
+Rules for output:
+
+- overallScore MUST be an integer from 0 to 10.
+- OverAllFeedback MUST contain exactly 3 strings.
+- No markdown.
+- No explanation outside JSON.
 `;
 
+    try {
 
-const result = await ai.chat.completions.create({
-    model: "openai/gpt-oss-120b",
-    messages: [
-        {
-            role: "user",
-            content: prompt
+        const result = await ai.chat.completions.create({
+            model: "openai/gpt-oss-120b",
+            messages: [
+                {
+                    role: "user",
+                    content: prompt
+                }
+            ],
+            temperature: 0.1
+        });
+
+        let content = result.choices[0].message.content;
+
+        content = content
+            .replace(/```json/g, "")
+            .replace(/```/g, "")
+            .trim();
+
+        const json = JSON.parse(content);
+
+        /*
+        =====================================================
+        IMPORTANT SAFETY CHECK
+        =====================================================
+        */
+
+        const questions = response.questions || [];
+
+        const answeredQuestions = questions.filter(
+            (q) =>
+                typeof q.answer === "string" &&
+                q.answer.trim().length > 0
+        );
+
+        const unansweredQuestions = questions.filter(
+            (q) =>
+                !q.answer ||
+                typeof q.answer !== "string" ||
+                q.answer.trim().length === 0
+        );
+
+        /*
+        =====================================================
+        IF NO QUESTIONS WERE ANSWERED
+        =====================================================
+        */
+
+        if (answeredQuestions.length === 0) {
+
+            response.overallScore = 0;
+
+            response.OverAllFeedback = [
+                "No answers were provided during the interview.",
+                "The interview could not be meaningfully evaluated because the questions were left unanswered.",
+                "Complete the interview and provide answers to each question to receive a meaningful performance score."
+            ];
+
+            await response.save();
+
+            return {
+                response
+            };
         }
-    ],
-    temperature: 0.3
-});
 
-let content=result.choices[0].message.content
-// content=content.replace(/```json/g,"")
-// .replace(/```/g,"").trim();
+        /*
+        =====================================================
+        NORMAL CASE
+        =====================================================
+        */
 
-const json = JSON.parse(content);
-console.log(json);
+        let finalScore = Number(json.overallScore);
 
+        if (!Number.isFinite(finalScore)) {
+            finalScore = 0;
+        }
 
-     response.overallScore=json.overallScore;
-     response.OverAllFeedback=json.OverAllFeedback;
+        /*
+        Keep score between 0 and 10
+        */
 
-console.log("from service:",response);
+        finalScore = Math.max(
+            0,
+            Math.min(10, Math.round(finalScore))
+        );
 
-await response.save();
-return{
-    response
+        response.overallScore = finalScore;
+
+        response.OverAllFeedback = Array.isArray(
+            json.OverAllFeedback
+        )
+            ? json.OverAllFeedback.slice(0, 3)
+            : [];
+
+        await response.save();
+
+        return {
+            response
+        };
+
+    } catch (error) {
+
+        console.error(
+            "Final result evaluation error:",
+            error
+        );
+
+        throw error;
+    }
 }
-}
-
 
 module.exports={
     startInterviewService,
